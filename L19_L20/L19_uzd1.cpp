@@ -1,12 +1,12 @@
 #include <iostream>
 #include <string>
 
-class Sutijums {
+class sutijums {
 public:
     std::string adresats;
     double svarsKg;
 
-    Sutijums(std::string a, double s) : adresats(a), svarsKg(s) {}
+    sutijums(std::string a, double s) : adresats(a), svarsKg(s) {}
 
     double aprekinatCenu() {
         return 2.0 + svarsKg * 1.5;
@@ -19,32 +19,30 @@ public:
     }
 };
 
-class EkspressSutijums : public Sutijums {
+class ekspressSutijums : public sutijums {
 public:
     double piemaksa;
 
-    EkspressSutijums(std::string a, double s, double p) : Sutijums(a, s), piemaksa(p) {}
+    ekspressSutijums(std::string a, double s, double p) : sutijums(a, s), piemaksa(p) {}
 
     double aprekinatCenu() {
-        return Sutijums::aprekinatCenu() + piemaksa;
+        return sutijums::aprekinatCenu() + piemaksa;
     }
 
     void raditInfo() {
-        Sutijums::raditInfo();
-        std::cout << "  [EKSPRESS] Piemaksa: " << piemaksa << " EUR"
+        sutijums::raditInfo();
+        std::cout << "[EKSPRESS] Piemaksa: " << piemaksa << " EUR"
                   << " | Kopa ar ekspress: " << aprekinatCenu() << " EUR\n";
     }
 };
 
 int main() {
-    std::cout << "------------------------------------------------------------\n";
-
-    Sutijums s1("Janis", 3.0);
+    
+    sutijums s1("Janis", 3.0);
     s1.raditInfo();
 
-    EkspressSutijums s2("Laima", 2.0, 4.5);
+    ekspressSutijums s2("Laima", 2.0, 4.5);
     s2.raditInfo();
 
-    std::cout << "------------------------------------------------------------\n";
     return 0;
 }
