@@ -1,15 +1,15 @@
 #include <iostream>
 #include <string>
 
-class Dziesma {
+class dziesma {
 public:
     std::string nosaukums;
     std::string izpilditajs;
     int ilgumsSek;
 
-    Dziesma() : nosaukums("-"), izpilditajs("-"), ilgumsSek(0) {}
+    dziesma() : nosaukums("-"), izpilditajs("-"), ilgumsSek(0) {}
 
-    Dziesma(std::string n, std::string izp, int ilg)
+    dziesma(std::string n, std::string izp, int ilg)
         : nosaukums(n), izpilditajs(izp), ilgumsSek(ilg) {}
 
     void radit() {
@@ -18,13 +18,12 @@ public:
 };
 
 int main() {
-    std::cout << "------------------------------------------------------------\n";
 
-    Dziesma saraksts[4];
-    saraksts[0] = Dziesma("Mana dziesma", "Prata Vetra", 245);
-    saraksts[1] = Dziesma("Saule lec", "Instrumenti", 198);
-    saraksts[2] = Dziesma("Ziemelmeita", "Jumprava", 312);
-    saraksts[3] = Dziesma("Migla", "Astro'n'out", 215);
+    dziesma saraksts[4];
+    saraksts[0] = dziesma("Mana dziesma", "Prata Vetra", 245);
+    saraksts[1] = dziesma("Saule lec", "Instrumenti", 198);
+    saraksts[2] = dziesma("Ziemelmeita", "Jumprava", 312);
+    saraksts[3] = dziesma("Migla", "Astro'n'out", 215);
 
     int kopejaisIlgums = 0;
     int garakaIndekss = 0;
@@ -42,7 +41,6 @@ int main() {
     std::cout << "Kopejais ilgums: " << kopejaisIlgums << " s\n";
     std::cout << "Garaka dziesma: " << saraksts[garakaIndekss].nosaukums
               << " (" << saraksts[garakaIndekss].ilgumsSek << " s)\n";
-    std::cout << "------------------------------------------------------------\n";
 
     return 0;
 }
