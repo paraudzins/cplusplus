@@ -1,15 +1,15 @@
 #include <iostream>
 #include <string>
 
-class Procesors {
+class procesors {
 public:
     std::string modelis;
     int kodoli;
     double frekvenceGhz;
 
-    Procesors() : modelis("-"), kodoli(1), frekvenceGhz(1.0) {}
+    procesors() : modelis("-"), kodoli(1), frekvenceGhz(1.0) {}
 
-    Procesors(std::string m, int k, double f)
+    procesors(std::string m, int k, double f)
         : modelis(m), kodoli(k), frekvenceGhz(f) {}
 
     void raditSpecifikaciju() {
@@ -18,13 +18,13 @@ public:
     }
 };
 
-class Dators {
+class dators {
 public:
     std::string razotajs;
     int ramGb;
-    Procesors cpu;
+    procesors cpu;
 
-    Dators(std::string r, int ram, Procesors p)
+    dators(std::string r, int ram, procesors p)
         : razotajs(r), ramGb(ram), cpu(p) {}
 
     bool irSpeluDators() {
@@ -40,16 +40,14 @@ public:
 };
 
 int main() {
-    std::cout << "------------------------------------------------------------\n";
 
-    Dators birojaDators("Dell", 8, Procesors("Intel i3", 4, 3.4));
-    Dators speluDators("ASUS", 32, Procesors("Ryzen 7", 8, 4.2));
+    dators birojaDators("Dell", 8, procesors("Intel i3", 4, 3.4));
+    dators speluDators("ASUS", 32, procesors("Ryzen 7", 8, 4.2));
 
     speluDators.cpu.frekvenceGhz = 4.7;
 
     birojaDators.raditInfo();
     speluDators.raditInfo();
 
-    std::cout << "------------------------------------------------------------\n";
     return 0;
 }
