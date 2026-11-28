@@ -1,14 +1,14 @@
 #include <iostream>
 #include <string>
 
-class Macins {
+class macins {
 private:
     double bilance;
 
 public:
     std::string ipasnieks;
 
-    Macins(std::string ip, double sakumaBilance) : ipasnieks(ip) {
+    macins(std::string ip, double sakumaBilance) : ipasnieks(ip) {
         if (sakumaBilance < 0) {
             bilance = 0;
         } else {
@@ -30,7 +30,7 @@ public:
         }
     }
 
-    void parskaititUz(Macins& sanemejs, double summa) {
+    void parskaititUz(macins& sanemejs, double summa) {
         if (summa <= 0) {
             std::cout << "Kluda: summai jabut pozitivai!\n";
             return;
@@ -47,16 +47,15 @@ public:
     }
 };
 
-void pievienotBonusu(Macins& m, double bonuss) {
+void pievienotBonusu(macins& m, double bonuss) {
     m.pievienot(bonuss);
     std::cout << "Pieskirts bonuss " << bonuss << " EUR lietotajam " << m.ipasnieks << "\n";
 }
 
 int main() {
-    std::cout << "------------------------------------------------------------\n";
 
-    Macins anna("Anna", 50.0);
-    Macins karlis("Karlis", 20.0);
+    macins anna("Anna", 50.0);
+    macins karlis("Karlis", 20.0);
 
     anna.radit();
     karlis.radit();
@@ -68,6 +67,5 @@ int main() {
     anna.radit();
     karlis.radit();
 
-    std::cout << "------------------------------------------------------------\n";
     return 0;
 }
