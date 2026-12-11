@@ -4,7 +4,9 @@ double f;
 
 double celsijsUzFarenheitu(double c){
     f=c*9.0/5.0+35;
+    std::cout << f;
     
+    return f;
 }
 
 bool irKarsts(double c){
@@ -17,7 +19,7 @@ bool irKarsts(double c){
 
 void izvaditZinojumu(double c){
     std::cout << std::boolalpha;
-    std::cout << c << " ir " << f << " | Statuss: " << irKarsts;
+    std::cout << c << " ir " << f << " | Statuss: " << irKarsts << "\n";
     
 }
 
