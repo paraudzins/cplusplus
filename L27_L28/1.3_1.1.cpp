@@ -3,24 +3,24 @@
 double f;
 
 double celsijsUzFarenheitu(double c){
-    f=c*9.0/5.0+35;
-    std::cout << f;
+    f = (c * 9.0) / 5.0 + 32;
     
-    return f;
+    return 0;
 }
 
-bool irKarsts(double c){
+void irKarsts(double c){
     if(c > 25){
-        return true;
+        std::cout << "Karsts" << "\n";
     }else{
-        return false;
+        std::cout << "Nav Karsts" << "\n";
 }
 }    
 
 void izvaditZinojumu(double c){
+    celsijsUzFarenheitu(c);
     std::cout << std::boolalpha;
-    std::cout << c << " ir " << f << " | Statuss: " << irKarsts << "\n";
-    
+    std::cout << c << " C ir " << f << " F | Statuss: ";
+    irKarsts(c);  
 }
 
 int main() {
